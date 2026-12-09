@@ -1,0 +1,77 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+model User {
+  id            String @id @default(auto()) @map("_id") @db.ObjectId
+  username      String @unique
+  name          String
+  password_hash String
+  role          String
+  active        Boolean @default(true)
+  owner_key     String @unique
+  created_at    DateTime @default(now())
+}
+model Session {
+  id         String @id @default(auto()) @map("_id") @db.ObjectId
+  token      String @unique
+  user_id    String @db.ObjectId
+  expires_at DateTime
+  @@index([user_id])
+  @@index([expires_at])
+}
+model Repair {
+  id            String @id @default(auto()) @map("_id") @db.ObjectId
+  ticket_no     String @unique
+  customer_name String
+  phone         String
+  description   String
+  date_received String
+  due_date      String?
+  status        String
+  cost          Float?
+  price         Float?
+  notes         String
+  created_by    String @db.ObjectId
+  updated_by    String @db.ObjectId
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+  history       RepairEvent[]
+  @@index([date_received])
+  @@index([status, date_received])
+}
+type RepairEvent {
+  user_id String @db.ObjectId
+  change  String
+  at      DateTime
+}
+model GoldBuy {
+  id            String @id @default(auto()) @map("_id") @db.ObjectId
+  customer_name String
+  phone         String
+  id_number     String
+  date          String
+  notes         String
+  total         Float
+  created_by    String @db.ObjectId
+  updated_by    String @db.ObjectId
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+  items         GoldItem[]
+  @@index([date])
+}
+type GoldItem {
+  karat          String
+  grams          Float
+  price_per_gram Float
+  amount         Float
+  description    String
+}
+model Setting {
+  id    String @id @default(auto()) @map("_id") @db.ObjectId
+  key   String @unique
+  value Json
+}

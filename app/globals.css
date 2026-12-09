@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+:root {--background:40 33% 97%;--foreground:35 15% 12%;--card:0 0% 100%;--primary:39 70% 35%;--primary-foreground:0 0% 100%;--muted:40 30% 93%;--muted-foreground:35 10% 38%;--border:38 23% 85%;--ring:40 64% 45%;--radius:.75rem}
+body {@apply bg-background text-foreground antialiased; font-family:Arial,Helvetica,sans-serif;}
+select,textarea {@apply w-full rounded-md border border-border bg-card px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring;}
+}
+#print-area{display:none}
+@media print {body *{visibility:hidden}#print-area,#print-area *{visibility:visible}#print-area{display:block;position:absolute;inset:0;padding:24px;color:black;background:white}.print-copy{padding:24px 0;border-bottom:1px dashed black;break-inside:avoid}}

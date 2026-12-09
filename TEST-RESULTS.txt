@@ -1,0 +1,68 @@
+
+> golden-dubai-tracker-next@2.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: 01 first-time setup, case-insensitive login, session and unauthenticated guard
+ok 1 - 01 first-time setup, case-insensitive login, session and unauthenticated guard
+  ---
+  duration_ms: 148.383414
+  type: 'test'
+  ...
+# Subtest: 02 settings save/read all six karats and reject negative price
+ok 2 - 02 settings save/read all six karats and reject negative price
+  ---
+  duration_ms: 0.989078
+  type: 'test'
+  ...
+# Subtest: 03 create repair, list, search, status filter, history, update and duplicate rejection
+ok 3 - 03 create repair, list, search, status filter, history, update and duplicate rejection
+  ---
+  duration_ms: 4.82941
+  type: 'test'
+  ...
+# Subtest: 04 gold purchase multi-item totals, list, search, edit and dates
+ok 4 - 04 gold purchase multi-item totals, list, search, edit and dates
+  ---
+  duration_ms: 0.93636
+  type: 'test'
+  ...
+# Subtest: 05 reports date ranges, totals and profit
+ok 5 - 05 reports date ranges, totals and profit
+  ---
+  duration_ms: 7.319488
+  type: 'test'
+  ...
+# Subtest: 06 employee creation, permission enforcement and cost redaction
+ok 6 - 06 employee creation, permission enforcement and cost redaction
+  ---
+  duration_ms: 74.011576
+  type: 'test'
+  ...
+# Subtest: 07 password change, session revocation, account disable and self-protection
+ok 7 - 07 password change, session revocation, account disable and self-protection
+  ---
+  duration_ms: 151.348137
+  type: 'test'
+  ...
+# Subtest: 08 admin delete, logout and missing records
+ok 8 - 08 admin delete, logout and missing records
+  ---
+  duration_ms: 0.686553
+  type: 'test'
+  ...
+# Subtest: 09 validation, rounding, null costs and password hashing
+ok 9 - 09 validation, rounding, null costs and password hashing
+  ---
+  duration_ms: 103.877366
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 577.294951
